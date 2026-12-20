@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+working/
+private/
+assets/resume-template.docx
+assets/resume-template-reference.pdf
+references/experience-bank.md
