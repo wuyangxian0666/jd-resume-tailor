@@ -45,6 +45,22 @@ flowchart TD
 - [Skill 定义](SKILL.md)
 - [虚构经历素材库](references/experience-bank.example.md)
 
+## 安装与使用（v1.0.0）
+
+### ChatGPT（支持自定义 Skill 的环境）
+
+1. 打开 [Releases](https://github.com/wuyangxian0666/jd-resume-tailor/releases)，在 Assets 下载 `jd-resume-tailor-v1.0.0.zip`，而不是 Source code。
+2. 在支持 Skill 导入/安装的 ChatGPT 环境中上传 ZIP，告诉 AI “请检查并安装这个 Skill”。安装完成后在新对话中选择或 @ 调用 `jd-resume-tailor`。如果当前账户没有 Skill 功能，可解压并将 `SKILL.md`、模板与素材一同交给支持文件处理的 AI，按其工作流运行（非永久安装）。
+3. 首次使用提供自己的 Word 母版、匿名或真实但仅在私有环境中的经历素材、历史简历，要求仅使用已确认的事实。参考虚构素材库格式建立个人素材库；不要把虚构资料混入真实简历。
+4. 每次申请新岗位时，发送 JD 文字或截图，例如：“使用 @jd-resume-tailor，基于我的母版和经历匹配这份 JD，先给我调整方案和完整内容，确认后输出 Word 和 PDF。”
+5. 审核综合评价和各模块；明确回复确认后，获取 DOCX/PDF。需要支持 Word/PDF 文件生成和渲染检查的环境；不支持时仅提供文本方案或 DOCX，不能承诺自动导出 PDF。
+
+### Codex
+
+解压后将完整 `jd-resume-tailor/` 文件夹（含 SKILL.md、assets、references、scripts）放到项目的 `.agents/skills/` 或用户的 `~/.agents/skills/`。在新会话中调用该 Skill。脚本需要 Python 及 requirements.txt 中的依赖；PDF 还需可用的 Word 或 LibreOffice 渲染环境。
+
+**注意：** 公共安装包只含虚构示例与可复用工作流，不是独立 APP，也不会内置任何候选人的真实信息或私有模板。用户需自行提供个人资料。固定模板适配脚本是演示原型，对其他母版使用前必须核对锚点和样式。
+
 ## 运行示例
 
 此仓库是 AI Skill 工作流与可复现的 Word 格式操作示例，不是一个独立运行的大模型服务或招聘系统。JD 理解与个性化内容撰写由调用 Skill 的 AI 完成；Python 脚本负责确定性的模板和综合评价插入步骤。
