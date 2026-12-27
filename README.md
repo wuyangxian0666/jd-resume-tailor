@@ -12,7 +12,8 @@
 
 ```mermaid
 flowchart TD
-  A[JD 文本 / 截图] --> B[提取职责与硬性要求]
+  A[JD 文本 / 截图] --> J[确认目标公司并背调]
+  J --> B[提取职责与硬性要求]
   C[经确认的个人经历素材库] --> D[岗位要求与真实证据映射]
   B --> D
   D --> E[顶部综合评价与模块取舍]
@@ -22,6 +23,12 @@ flowchart TD
   G --> H[继承格式插入综合评价及正文]
   H --> I[逐页检查与 PDF 导出]
 ```
+
+## 使用原则
+
+- 每次投递先确认目标公司。截图里已有公司名就直接查，缺失时再问。背调建议附来源，单独交给求职者。
+- 自然写完整经历，不默认压成一页。第一页展示最相关经历，第二页可以继续展开项目和技能。只在用户或招聘方明确要求时按一页优化。
+- 预览时提供岗位证据、附件建议及三种开场白，确认后再排版。示例数据仅用于演示。
 
 ## 核心设计
 
@@ -45,11 +52,11 @@ flowchart TD
 - [Skill 定义](SKILL.md)
 - [虚构经历素材库](references/experience-bank.example.md)
 
-## 安装与使用（v1.0.0）
+## 安装与使用（主分支最新版）
 
 ### ChatGPT（支持自定义 Skill 的环境）
 
-1. 打开 [Releases](https://github.com/wuyangxian0666/jd-resume-tailor/releases)，在 Assets 下载 `jd-resume-tailor-v1.0.0.zip`，而不是 Source code。
+1. [下载主分支 ZIP](https://github.com/wuyangxian0666/jd-resume-tailor/archive/refs/heads/main.zip)，解压后将包含 SKILL.md 的根目录改名为 `jd-resume-tailor`，将该目录重新压缩为 ZIP。历史发布包 v1.0.0 不含最新规则。
 2. 在支持 Skill 导入/安装的 ChatGPT 环境中上传 ZIP，告诉 AI “请检查并安装这个 Skill”。安装完成后在新对话中选择或 @ 调用 `jd-resume-tailor`。如果当前账户没有 Skill 功能，可解压并将 `SKILL.md`、模板与素材一同交给支持文件处理的 AI，按其工作流运行（非永久安装）。
 3. 首次使用提供自己的 Word 母版、匿名或真实但仅在私有环境中的经历素材、历史简历，要求仅使用已确认的事实。参考虚构素材库格式建立个人素材库；不要把虚构资料混入真实简历。
 4. 每次申请新岗位时，发送 JD 文字或截图，例如：“使用 @jd-resume-tailor，基于我的母版和经历匹配这份 JD，先给我调整方案和完整内容，确认后输出 Word 和 PDF。”
