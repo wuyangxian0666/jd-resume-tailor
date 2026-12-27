@@ -1,6 +1,6 @@
 ---
 name: jd-resume-tailor
-description: Tailor a resume from a job description, screenshot, or link using an evidence bank and a locked editable Word template; draft a role-specific professional summary and relevant modules, request user approval, then deliver DOCX and PDF. Use for role-specific resume tailoring and verifiable document workflows.
+description: Research the target employer and tailor a naturally paginated resume from a job description, screenshot, or link using an evidence bank and a locked editable Word template; draft a role-specific professional summary and relevant modules, request user approval, then deliver DOCX and PDF. Use for role-specific resume tailoring and verifiable document workflows.
 ---
 
 # JD 简历定制器（公开示例版）
@@ -11,17 +11,33 @@ description: Tailor a resume from a job description, screenshot, or link using a
 - 先使用用户授权的真实经历素材库与最新确认简历。参考 [虚构素材库示例](references/experience-bank.example.md) 的结构，替换为自己的资料；禁止把虚构示例、JD 原文或不确定历史草稿当个人事实。
 - 固定用户指定的可编辑 Word 母版；公开示例为 `assets/demo-template.docx`。不可把不同岗位的简历直接当作新母版。不覆盖原文件；保留页面尺寸、边距、字体、字号、项目符号、分隔线、对齐、图片及锚点。个人母版和素材只在私有工作环境管理。
 
+## 公司确认与公开背调
+
+每次新投递先确认目标公司、岗位及城市。从截图、链接和上下文已能唯一识别时直接使用。公司缺失或重名时，先询问全称或招聘页，不能沿用上一家公司。修订同一岗位时避免重复询问。
+
+主动核对官网、官方招聘、企业公示和产品资料。向用户单独简报业务与产品、招聘和经营风险、岗位实际要求、与求职者偏好的冲突、匹配证据和短板、投递建议及需要向 HR 核实的问题。标明查询日期和来源，区分事实、评价和推断，无法查证时说明限制。不要把背调或私人顾虑写入投递文件。
+
+## 写作优先级与自然分页（适用于所有岗位）
+
+- 先按岗位需要把经历写清楚，再看实际渲染页数。默认不设一页目标，完整两页可以直接交付，无需另给一页压缩稿。某次要求一页只对当次有效。仅本次用户明确要求或招聘方明确限制时才按一页优化，先说明会舍弃哪些内容。
+- 用自然、具体、能在面试里复述的语言。核心项目交代当时要解决什么、本人怎样判断和取舍、如何实施与验证、最后交付什么。把关键细节放在相邻要点里，不强套固定句式，不把每个项目压成一句或流水账。删重复和空话，保留能证明岗位能力的过程、协作边界和结果。
+- 第一页优先展示最匹配的证据，下一项经历可自然接到第二页。标题与首条内容同页，长项目可在完整要点之间分页。不得缩字号、挤行距、改边距、锁整段或强制新页。末页自然留白可以接受，不为填满而加无关内容。
+- 逐页检查。若一页过密，先恢复母版间距并展开被压掉的关键证据；若出现中间空白或孤立标题，先排查分页设置。超过两页或末页只有几行时，先查排版，再按相关性提出取舍。未经确认不删有效经历，不因页数擅自重写已确认正文。
+
 ## 分析与内容方案
 
 1. 对 JD 的核心需求建立映射：要求 → 真实经历证据 → 可用简历模块 → 建议表达 → 缺口。
 2. 首个正文模块是“综合评价”，固定放在姓名与联系方式下方、其余详细经历之前。默认真实渲染为 3–5 行、自然段表述，从最强岗位匹配优势开头，整合约 3 项有证据的能力、相关经历、可信成果及岗位价值；选择性加粗，逐岗位重写。缺少直接经历时明确可迁移能力，不能虚构。
 3. 默认教育背景、实习经历、项目经历、校园经历、技能特长；按岗位选择、排序和精简模块，尽量保留原模板结构。只写有支持的数字，区分负责/参与/了解。
-4. 提交简明 JD 画像、关键匹配理由、模块调整方案、待确认信息及完整可直接使用的正文；默认 1–2 页。等待用户确认，不把未确认文字写进正式文件。
+4. 提交简明 JD 画像、关键匹配理由、模块调整方案、待确认信息及完整可直接使用的正文；根据实际经历说明预计篇幅及理由。等待用户确认，不把未确认文字写进正式文件。
+
+5. 核对 JD 要求的附件，区分必交、可选和二选一。项目证明写清个人决策、AI 分工、验收与成果，区分实测和设想。作品按岗位筛选，截图脱敏，合并后复核可点击链接和页内跳转。
+6. 预览时附专业简洁、自然真诚、突出经验三种 HR 开场白，每条 50–100 字，前 15 字给出具体匹配点。用户仅要一条时直接给最佳版本。只描述已经具备的附件。
 
 ## 生成与校验
 
 - 先读取文档/PDF 操作指南，复制用户原本的 Word 母版。示例模板用 `python scripts/create_demo_template.py` 可重新生成。
 - 使用 `python scripts/insert_summary.py assets/demo-template.docx working.docx --summary '经用户确认的**综合评价**'` 演示通过 OOXML 继承母版样式、插入两段而不改其他 XML 和包内文件；替换到不同实际母版前须核对脚本查找的原型。
-- 在工作副本中修改经确认的模块，保留段落、运行格式与原生结构；不能通过改变母版字体/字号/边距/行距压页。若溢出两页，应先经确认精简内容。
+- 在工作副本中修改经确认的模块，保留段落、运行格式与原生结构；不能通过改变母版字体/字号/边距/行距压页。自然跨页时优先保留已确认的关键证据。
 - PDF 从最终可编辑 DOCX 导出，而非制作两套内容。渲染每页检查字体、强调、行距、日期对齐、重叠、裁切、孤行及第三页；字库缺失需如实说明。确保 PDF 可检索，文件名明确岗位，且不覆盖旧简历。
 - 不自动发送或公开个人资料；提交前由用户确认。不把展示版虚构材料写入真实简历。
