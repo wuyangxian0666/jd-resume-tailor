@@ -1,6 +1,6 @@
 ---
 name: jd-resume-tailor
-description: Research the target employer and tailor a naturally paginated resume from a job description, screenshot, or link using an evidence bank and a locked editable Word template; draft a role-specific professional summary and relevant modules, request user approval, then deliver DOCX and PDF. Use for role-specific resume tailoring and verifiable document workflows.
+description: Research the target employer and tailor a naturally paginated resume from a job description, screenshot, or link using an evidence bank and a locked editable Word template; draft a role-specific professional summary and relevant modules, request user approval, then deliver DOCX, PDF and a BOSS greeting grounded in the confirmed final resume. Use for role-specific resume tailoring and verifiable document workflows.
 ---
 
 # JD 简历定制器（公开示例版）
@@ -32,7 +32,7 @@ description: Research the target employer and tailor a naturally paginated resum
 4. 提交简明 JD 画像、关键匹配理由、模块调整方案、待确认信息及完整可直接使用的正文；根据实际经历说明预计篇幅及理由。等待用户确认，不把未确认文字写进正式文件。
 
 5. 核对 JD 要求的附件，区分必交、可选和二选一。项目证明写清个人决策、AI 分工、验收与成果，区分实测和设想。作品按岗位筛选，截图脱敏，合并后复核可点击链接和页内跳转。
-6. 预览时附专业简洁、自然真诚、突出经验三种 HR 开场白，每条 50–100 字，前 15 字给出具体匹配点。用户仅要一条时直接给最佳版本。只描述已经具备的附件。
+6. 默认预览阶段先确认正文。导出后自动附上基于本次定稿的 BOSS 直聘开场白。
 
 ## 生成与校验
 
@@ -41,3 +41,11 @@ description: Research the target employer and tailor a naturally paginated resum
 - 在工作副本中修改经确认的模块，保留段落、运行格式与原生结构；不能通过改变母版字体/字号/边距/行距压页。自然跨页时优先保留已确认的关键证据。
 - PDF 从最终可编辑 DOCX 导出，而非制作两套内容。渲染每页检查字体、强调、行距、日期对齐、重叠、裁切、孤行及第三页；字库缺失需如实说明。确保 PDF 可检索，文件名明确岗位，且不覆盖旧简历。
 - 不自动发送或公开个人资料；提交前由用户确认。不把展示版虚构材料写入真实简历。
+
+
+## 定稿后交付 BOSS 开场白
+
+- 交付 Word 和 PDF 时，主动附一段可直接发送的自然口语版开场白，50–100 字。前 15 字突出用户指定优势或最匹配岗位的经历，再用具体案例或成果说明，避免模板寒暄。
+- 逐项核对当次岗位的最终简历，数字、角色、成果与附件状态必须一致。修订后重新生成，不沿用旧稿、其他岗位或已删经历。仅确认文字时以确认稿为准。
+- 若定稿含岗位相关作品集链接，自然提醒 HR 查看简历中的链接。没有链接则不提。仅在附件确实合并后说明已合并。
+- 用户只要话术时直接按定稿写，无需重新制文件。按用户明确要求调整数量、风格或省略话术。要求三版时分别提供专业简洁、自然真诚、突出经验三种版本。不得代发。
